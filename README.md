@@ -33,20 +33,26 @@ This project uses a C++ telemetry extractor to read live shared memory from the 
    cd ai-race-engineer
    ```
 
-2. **Compile the Telemetry Extractor:**
+2. **Download the AI Brain:**
+Make sure you have Ollama installed on your system. Then, open your terminal and run this command to download the Llama 3.2 model (this might take a few minutes depending on your internet speed):
+   ```bash
+   ollama run llama3.2:3b
+   ```
+
+3. **Compile the Telemetry Extractor:**
 Before running the Python script, you must compile the C++ file into an executable so it can read the game's memory. Open your terminal in the project folder and run:
  ```bash
    g++ extractingData.cpp -o telemetry.exe
    ```
 
-3. **Create and Activate a Python Virtual Environment:**
+4. **Create and Activate a Python Virtual Environment:**
    * **Windows:**
      ```bash
      python -m venv .venv
      .venv\Scripts\activate
      ```
 
-4. **Install the dependencies:**
+5. **Install the dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
