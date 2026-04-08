@@ -1,0 +1,18 @@
+# Python's Virtual Environments 
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.$py.class
+
+# temp files
+*.mp3
+
+# Compiled C++ files
+*.obj
+*.pdb
+*.ilk
+*.exe
