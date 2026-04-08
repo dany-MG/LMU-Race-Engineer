@@ -18,13 +18,12 @@ This project uses a C++ telemetry extractor to read live shared memory from the 
 
 ## 🛠️ Prerequisites
 
-1. **[Le Mans Ultimate](https://lemansultimate.com/):** The simulator must be running for the telemetry extractor to work.
-2. **[Ollama](https://ollama.com/):** For running the local LLM.
-   * After installing, open a terminal and run: `ollama run llama3.2:3b` to download the brain of the engineer.
-   You can change the LLM model acording your PC specs. Visit [CanIRunAi](https://www.canirun.ai/) to look other LLM models.
-
-3. **Python 3.10+:** Required to run the main logic and audio processing.
-4. **C++ Compiler (Optional):** Only needed if you wish to modify and recompile `extractingData.cpp`
+1. **[Le Mans Ultimate](https://lemansultimate.com/):** The simulator must be running for the telemetry extractor to hook into the memory map.
+2. **[Ollama](https://ollama.com/):** Required to run the local LLM.
+   * After installing Ollama, open your terminal and run: `ollama run llama3.2:3b` to download the brain of the engineer.
+3. **Python 3.10+:** Required to run the main logic and audio processing pipelines.
+4. **C++ Compiler (Required):** You need a C++ compiler to build the telemetry extractor. We recommend **MinGW-w64 (GCC)** for Windows.
+   * *How to get it:* Download and install [MSYS2](https://www.msys2.org/). Open the MSYS2 terminal and run `pacman -S mingw-w64-ucrt-x86_64-gcc` to install the compiler, then add it to your Windows PATH. Alternatively, you can use Microsoft Visual Studio Build Tools.
 
 ## 🚀 Installation
 
@@ -34,14 +33,20 @@ This project uses a C++ telemetry extractor to read live shared memory from the 
    cd ai-race-engineer
    ```
 
-2. **Create and Activate a Python Virtual Environment:**
+2. **Compile the Telemetry Extractor:**
+Before running the Python script, you must compile the C++ file into an executable so it can read the game's memory. Open your terminal in the project folder and run:
+ ```bash
+   g++ extractingData.cpp -o telemetry.exe
+   ```
+
+3. **Create and Activate a Python Virtual Environment:**
    * **Windows:**
      ```bash
      python -m venv .venv
      .venv\Scripts\activate
      ```
 
-3. **Install the dependencies:**
+4. **Install the dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
@@ -55,6 +60,7 @@ To avoid taking your hands off the wheel, use your wheel base's native software 
     1. Launch Le Mans Ultimate and load into a session (Practice, Qualy, or Race).
     2. Open your terminal as Administrator (See security notes below).
     3. Activate your virtual environment and run the script:
+    
         ```bash
         python raceEng.py
 
